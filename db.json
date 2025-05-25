@@ -1,0 +1,14 @@
+{
+  "report": {
+    "income": 53123,
+    "expense": 3123,
+    "profit": 31230,
+    "growth": 38.3,
+    "expenses": [
+      { "name": "Expense 1", "value": 25000 },
+      { "name": "Expense 2", "value": 7500 },
+      { "name": "Expense 3", "value": 9000 },
+      { "name": "Expense 4", "value": 8500 }
+    ]
+  }
+}
