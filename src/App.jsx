@@ -3,7 +3,8 @@ import Home from './Pages/Home';
 import { Route, Routes } from 'react-router-dom';
 import SideBar from './Layouts/SideBar';
 import Footer from './Layouts/Footer';
-import { Menu } from 'lucide-react'; // Hamburger icon
+import { Menu } from 'lucide-react';
+import Dashboard from './Pages/Dashboard';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -26,6 +27,7 @@ function App() {
         <main className="flex-grow px-4 py-6 bg-white">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path='/dashboard' element={<Dashboard />} />
           </Routes>
         </main>
 

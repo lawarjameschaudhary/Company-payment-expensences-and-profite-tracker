@@ -32,40 +32,44 @@ const SideBar = ({ isOpen, onClose }) => {
             <NavLink to="/" onClick={onClose}>Lumino Technology</NavLink>
           </div>
 
-          <NavItem icon={<Home size={20} />} label="Dashboard" onClick={onClose} />
+          <NavItem to="/dashboard" icon={<Home size={20} />} label="Dashboard" onClick={onClose} />
 
           {/* Expenses Section */}
           <div className="flex flex-col gap-4">
-            <NavItem icon={<Home size={20} />} label="Expenses" onClick={onClose} />
-            <NavItem icon={<Plus size={20} />} label="Add Expenses" onClick={onClose} />
-            <NavItem icon={<Layers size={20} />} label="Category" onClick={onClose} />
+            <NavItem to="/expenses" icon={<Home size={20} />} label="Expenses" onClick={onClose} />
+            <NavItem to="/add-expense" icon={<Plus size={20} />} label="Add Expenses" onClick={onClose} />
+            <NavItem to="/expense-category" icon={<Layers size={20} />} label="Category" onClick={onClose} />
           </div>
 
           {/* Income Section */}
           <div className="flex flex-col gap-4">
-            <NavItem icon={<Home size={20} />} label="Income" onClick={onClose} />
-            <NavItem icon={<Plus size={20} />} label="Add Income" onClick={onClose} />
-            <NavItem icon={<Layers size={20} />} label="Category" onClick={onClose} />
+            <NavItem to="/income" icon={<Home size={20} />} label="Income" onClick={onClose} />
+            <NavItem to="/add-income" icon={<Plus size={20} />} label="Add Income" onClick={onClose} />
+            <NavItem to="/income-category" icon={<Layers size={20} />} label="Category" onClick={onClose} />
           </div>
 
-          <NavItem icon={<TrendingUp size={20} />} label="Forecast" onClick={onClose} />
-          <NavItem icon={<BarChart2 size={20} />} label="Report" onClick={onClose} />
-          <NavItem icon={<User size={20} />} label="Account" onClick={onClose} />
+          <NavItem to="/forecast" icon={<TrendingUp size={20} />} label="Forecast" onClick={onClose} />
+          <NavItem to="/report" icon={<BarChart2 size={20} />} label="Report" onClick={onClose} />
+          <NavItem to="/account" icon={<User size={20} />} label="Account" onClick={onClose} />
         </div>
 
         <div className="pt-6 border-t border-gray-200 mt-10">
-          <NavItem icon={<LogOut size={20} />} label="Log out" onClick={onClose} />
+          <NavItem to="/logout" icon={<LogOut size={20} />} label="Log out" onClick={onClose} />
         </div>
       </nav>
     </div>
   );
 };
 
-const NavItem = ({ icon, label, onClick }) => {
+const NavItem = ({ to, icon, label, onClick }) => {
   return (
     <NavLink
-      to="/"
-      className="flex items-center gap-3 text-gray-800 hover:text-white hover:bg-hovering px-3 py-2 rounded transition"
+      to={to}
+      className={({ isActive }) =>
+        `flex items-center gap-3 text-gray-800 px-3 py-2 rounded transition ${
+          isActive ? 'bg-hovering text-white' : 'hover:bg-hovering hover:text-white'
+        }`
+      }
       onClick={onClick}
     >
       {icon}

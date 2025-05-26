@@ -1,9 +1,9 @@
 import React from 'react'
-import Report from '../Components/Report'
+import Report from './Report'
 
 function Home() {
   return (
-    <div className='px-10 py-10'>
+    <div className='py-4 px-5'>
       <Report
   income={100000}
   expense={25000}

@@ -1,14 +1,43 @@
 {
-  "report": {
-    "income": 53123,
-    "expense": 3123,
-    "profit": 31230,
-    "growth": 38.3,
-    "expenses": [
-      { "name": "Expense 1", "value": 25000 },
-      { "name": "Expense 2", "value": 7500 },
-      { "name": "Expense 3", "value": 9000 },
-      { "name": "Expense 4", "value": 8500 }
-    ]
-  }
+  "reports": [
+    {
+      "month": "March",
+      "income": 48900,
+      "expense": 6800,
+      "profit": 25400,
+      "growth": 22.1,
+      "expenses": [
+        { "name": "Expense 1", "value": 12000 },
+        { "name": "Expense 2", "value": 3000 },
+        { "name": "Expense 3", "value": 9000 },
+        { "name": "Expense 4", "value": 2000 }
+      ]
+    },
+    {
+      "month": "April",
+      "income": 50400,
+      "expense": 5100,
+      "profit": 26100,
+      "growth": 27.5,
+      "expenses": [
+        { "name": "Expense 1", "value": 11000 },
+        { "name": "Expense 2", "value": 4000 },
+        { "name": "Expense 3", "value": 9500 },
+        { "name": "Expense 4", "value": 1500 }
+      ]
+    },
+    {
+      "month": "May",
+      "income": 53123,
+      "expense": 3123,
+      "profit": 31230,
+      "growth": 38.3,
+      "expenses": [
+        { "name": "Expense 1", "value": 15000 },
+        { "name": "Expense 2", "value": 7500 },
+        { "name": "Expense 3", "value": 19000 },
+        { "name": "Expense 4", "value": 8500 }
+      ]
+    }
+  ]
 }
