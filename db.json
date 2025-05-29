@@ -11,6 +11,11 @@
         { "name": "Expense 2", "value": 5000 },
         { "name": "Expense 3", "value": 20000 },
         { "name": "Expense 4", "value": 10000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 45000 },
+        { "name": "Product", "value": 25000 },
+        { "name": "Training", "value": 35000 }
       ]
     },
     {
@@ -24,6 +29,11 @@
         { "name": "Expense 2", "value": 6000 },
         { "name": "Expense 3", "value": 18000 },
         { "name": "Expense 4", "value": 6000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 52000 },
+        { "name": "Product", "value": 18000 },
+        { "name": "Training", "value": 28000 }
       ]
     },
     {
@@ -37,6 +47,11 @@
         { "name": "Expense 2", "value": 3000 },
         { "name": "Expense 3", "value": 9000 },
         { "name": "Expense 4", "value": 2000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 60000 },
+        { "name": "Product", "value": 36000 },
+        { "name": "Training", "value": 52800 }
       ]
     },
     {
@@ -50,6 +65,11 @@
         { "name": "Expense 2", "value": 4000 },
         { "name": "Expense 3", "value": 9500 },
         { "name": "Expense 4", "value": 1500 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 9000 },
+        { "name": "Product", "value": 6000 },
+        { "name": "Training", "value": 5400 }
       ]
     },
     {
@@ -63,6 +83,11 @@
         { "name": "Expense 2", "value": 7500 },
         { "name": "Expense 3", "value": 19000 },
         { "name": "Expense 4", "value": 8500 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 59000 },
+        { "name": "Product", "value": 19000 },
+        { "name": "Training", "value": 35123 }
       ]
     },
     {
@@ -76,6 +101,11 @@
         { "name": "Expense 2", "value": 8000 },
         { "name": "Expense 3", "value": 14000 },
         { "name": "Expense 4", "value": 4500 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 70000 },
+        { "name": "Product", "value": 20000 },
+        { "name": "Training", "value": 39000 }
       ]
     }
   ]

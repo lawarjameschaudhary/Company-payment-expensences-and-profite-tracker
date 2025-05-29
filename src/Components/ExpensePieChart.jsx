@@ -27,10 +27,10 @@ const ExpensePieChart = ({
   const renderLabel = ({ percent }) => `${(percent * 100).toFixed(0)}%`;
 
   return (
-    <div className="w-full flex flex-col gap-4 border border-border p-4 rounded">
+    <div className="w-full border border-border p-4 rounded-lg bg-white">
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <h3 className="font-medium text-gray-600">{title}</h3>
+      <div className="flex justify-between items-center flex-wrap gap-2 mb-4">
+        <h3 className="font-medium text-gray-600 text-lg">{title}</h3>
         <div className="relative w-fit">
           <select
             className="border border-primary text-primary text-sm font-medium rounded-md px-4 py-2 pr-10 focus:outline-none focus:ring-1 focus:ring-blue-400 appearance-none bg-white"
@@ -48,10 +48,28 @@ const ExpensePieChart = ({
         </div>
       </div>
 
-      {/* Chart & Legend */}
-      <div className="p-4 rounded-sm h-[50vh] flex flex-col sm:flex-row">
+      {/* Chart + Legend */}
+      <div className="flex flex-col-reverse sm:flex-row gap-6 sm:gap-8">
+        {/* Legend */}
+        <div className="w-full sm:w-1/3 flex flex-col justify-center items-start text-sm">
+          <p className="text-2xl sm:text-3xl font-bold text-[#2A7CAA]">
+            {total.toLocaleString()}
+          </p>
+          <ul className="mt-4 space-y-2 w-full">
+            {expenses.map((item, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                />
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Pie Chart */}
-        <div className="w-full sm:w-2/3 h-64 sm:h-auto min-w-0">
+        <div className="w-full sm:w-2/3 h-[300px] min-h-[280px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -71,24 +89,6 @@ const ExpensePieChart = ({
               <Tooltip />
             </PieChart>
           </ResponsiveContainer>
-        </div>
-
-        {/* Legend */}
-        <div className="sm:pl-6 mt-4 sm:mt-0 flex flex-col justify-center items-start">
-          <p className="text-2xl sm:text-3xl font-bold text-[#2A7CAA]">
-            {total.toLocaleString()}
-          </p>
-          <ul className="mt-4 space-y-1 text-sm">
-            {expenses.map((item, index) => (
-              <li key={index} className="flex items-center gap-2">
-                <span
-                  className="w-3 h-3 rounded-full inline-block"
-                  style={{ backgroundColor: COLORS[index % COLORS.length] }}
-                />
-                {item.name}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>

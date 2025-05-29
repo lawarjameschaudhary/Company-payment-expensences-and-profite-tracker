@@ -1,13 +1,5 @@
-// IncomeByStream.jsx
-import React from "react";
-import { PieChart, Pie, Cell } from "recharts";
-import { ChevronDown } from "lucide-react";
-
-const data = [
-  { name: "Projects", value: 25000 }, 
-  { name: "Product", value: 7500 }, 
-  { name: "Training", value: 17500 }, 
-];
+import React, { useState, useEffect } from "react";
+import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 
 const COLORS = ["#A155B9", "#FFA5CB", "#7987FF"];
 const LEGEND_COLORS = ["#7B7BFF", "#FFA1C1", "#D79BFF"];
@@ -33,60 +25,89 @@ const renderLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }) =>
   );
 };
 
-export default function IncomeByStream() {
-  const total = data.reduce((sum, d) => sum + d.value, 0);
+export default function IncomeByStream({ reports, selectedMonth, onMonthChange }) {
+  const [streamData, setStreamData] = useState([]);
+
+  useEffect(() => {
+    const report = reports.find((r) => r.month === selectedMonth);
+    setStreamData(report?.streams || []);
+  }, [reports, selectedMonth]);
+
+  const total = streamData.reduce((sum, s) => sum + s.value, 0);
 
   return (
-    <div className="bg-white rounded-2xl shadow p-6 w-full max-w-xl">
+    <div className="bg-white rounded-md border border-border p-4 sm:p-6 w-full max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex justify-between items-start">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6">
         <div>
-          <h2 className="text-xl">Income by Stream</h2>
-          <p className="text-primary text-[35px] font-semibold leading-none mt-4">
+          <h2 className="text-lg sm:text-xl font-semibold">Income by Stream</h2>
+          <p className="text-primary text-2xl sm:text-4xl font-bold leading-none mt-3 sm:mt-4">
             {total.toLocaleString()}
           </p>
         </div>
-        <div className="flex items-center space-x-1 text-sm font-medium text-black cursor-pointer mt-2">
-          <span>Quarterly</span>
-          <ChevronDown size={16} />
+
+        {/* Dropdown */}
+        <div className="relative mt-1 sm:mt-0">
+          <select
+            value={selectedMonth}
+            onChange={(e) => onMonthChange(e.target.value)}
+            className="appearance-none bg-transparent font-medium text-black pr-6 text-sm sm:text-base cursor-pointer"
+          >
+            {reports.map((r, idx) => (
+              <option key={idx} value={r.month}>
+                {r.month}
+              </option>
+            ))}
+          </select>
+          <span className="absolute right-1 top-1/2 -translate-y-1/2 text-xs pointer-events-none">
+            ⌄
+          </span>
         </div>
       </div>
 
-      {/* Chart and Legend */}
-      <div className="flex items-center justify-between mt-6">
-        {/* Donut Chart */}
-        <div className="pl-2">
-          <PieChart width={200} height={200}>
-            <Pie
-              data={data}
-              cx="50%"
-              cy="50%"
-              innerRadius={65}
-              outerRadius={90}
-              dataKey="value"
-              labelLine={false}
-              label={renderLabel}
-            >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index]} />
-              ))}
-            </Pie>
-          </PieChart>
-        </div>
+      {/* Content */}
+      {streamData.length === 0 ? (
+        <p className="text-sm text-gray-500 text-center mt-6">
+          No income stream data for this month.
+        </p>
+      ) : (
+        <div className="flex flex-col lg:flex-row mt-6 gap-6 items-center">
+          {/* Pie Chart */}
+          <div className="flex-1 min-h-[220px]">
+            <ResponsiveContainer width="100%" height={250}>
+              <PieChart>
+                <Pie
+                  data={streamData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={65}
+                  outerRadius={90}
+                  dataKey="value"
+                  labelLine={false}
+                  label={renderLabel}
+                >
+                  {streamData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
 
-        {/* Legend */}
-        <div className="ml-4 space-y-5 text-sm font-medium">
-          {data.map((item, index) => (
-            <div key={index} className="flex items-center space-x-2">
-              <span
-                className="w-3 h-3 rounded-full inline-block"
-                style={{ backgroundColor: LEGEND_COLORS[index] }}
-              />
-              <span>{item.name}</span>
-            </div>
-          ))}
+          {/* Legend (Aligned side-by-side) */}
+          <div className="flex-1 space-y-4 text-sm sm:text-base font-medium">
+            {streamData.map((item, index) => (
+              <div key={index} className="flex items-center space-x-2">
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ backgroundColor: LEGEND_COLORS[index % LEGEND_COLORS.length] }}
+                />
+                <span>{item.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

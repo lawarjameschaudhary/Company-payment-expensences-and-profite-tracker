@@ -60,7 +60,7 @@ const IncomeExpenseLineChart = ({ data }) => {
         </div>
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full inline-block" style={{ backgroundColor: '#A389F4' }} />
-          Expenses
+          Expenses  
         </div>
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full inline-block" style={{ backgroundColor: '#F7668B' }} />
