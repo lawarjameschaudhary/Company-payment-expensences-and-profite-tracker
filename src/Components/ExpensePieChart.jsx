@@ -7,7 +7,7 @@ import {
   Tooltip,
 } from 'recharts';
 
-const COLORS = ['#7B9EFF', '#FF84B7', '#B07CFF', '#FFB4B4'];
+const COLORS = ['#A155B9', '#FFA5CB', '#7987FF', '#FFB4B4'];
 
 const ExpensePieChart = ({
   expenses,

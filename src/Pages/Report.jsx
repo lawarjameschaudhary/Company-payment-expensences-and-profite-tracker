@@ -32,7 +32,7 @@ const Report = () => {
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
           setReports(data);
-          setSelectedMonth(data[data.length - 1].month); // default to latest month
+          setSelectedMonth(data[data.length - 1].month);
         } else {
           console.error('Invalid report data:', data);
         }

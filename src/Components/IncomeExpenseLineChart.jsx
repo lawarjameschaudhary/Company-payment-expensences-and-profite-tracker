@@ -16,7 +16,7 @@ const IncomeExpenseLineChart = ({ data }) => {
       <div className="flex justify-between items-center mb-2">
         <h4 className="font-semibold text-lg">Income vs Expense</h4>
         <div className="relative w-fit">
-          <select className="border border-gray-300 rounded-md px-3 py-1 pr-8 text-sm text-gray-600 appearance-none bg-white focus:outline-none focus:ring-1 focus:ring-blue-400">
+          <select className="border border-primary rounded-md px-4 py-2 pr-10 text-sm text-primary appearance-none bg-white focus:outline-none focus:ring-1 focus:ring-blue-400">
             <option>Quarterly</option>
             <option>Monthly</option>
           </select>

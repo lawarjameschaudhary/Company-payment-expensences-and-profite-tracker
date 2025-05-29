@@ -5,6 +5,7 @@ import SideBar from './Layouts/SideBar';
 import Footer from './Layouts/Footer';
 import { Menu } from 'lucide-react';
 import Dashboard from './Pages/Dashboard';
+import ReportSection from './Pages/ReportSection';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -20,7 +21,7 @@ function App() {
       </button>
 
       {/* Sidebar */}
-      <SideBar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <SideBar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} className="" />
 
       {/* Main Content */}
       <div className="flex flex-col flex-grow">
@@ -28,6 +29,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path='/dashboard' element={<Dashboard />} />
+            <Route path='/reportsection' element={<ReportSection />} /> 
           </Routes>
         </main>
 
