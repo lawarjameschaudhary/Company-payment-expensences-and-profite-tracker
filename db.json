@@ -107,6 +107,114 @@
         { "name": "Product", "value": 20000 },
         { "name": "Training", "value": 39000 }
       ]
+    },
+    {
+      "month": "July",
+      "income": 102000,
+      "expense": 37000,
+      "profit": 19000,
+      "growth": 13.5,
+      "expenses": [
+        { "name": "Expense 1", "value": 9000 },
+        { "name": "Expense 2", "value": 6000 },
+        { "name": "Expense 3", "value": 13000 },
+        { "name": "Expense 4", "value": 9000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 40000 },
+        { "name": "Product", "value": 25000 },
+        { "name": "Training", "value": 37000 }
+      ]
+    },
+    {
+      "month": "August",
+      "income": 125000,
+      "expense": 52000,
+      "profit": 22000,
+      "growth": 19.6,
+      "expenses": [
+        { "name": "Expense 1", "value": 14000 },
+        { "name": "Expense 2", "value": 8000 },
+        { "name": "Expense 3", "value": 18000 },
+        { "name": "Expense 4", "value": 12000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 50000 },
+        { "name": "Product", "value": 32000 },
+        { "name": "Training", "value": 43000 }
+      ]
+    },
+    {
+      "month": "September",
+      "income": 134000,
+      "expense": 47000,
+      "profit": 27000,
+      "growth": 21.2,
+      "expenses": [
+        { "name": "Expense 1", "value": 15000 },
+        { "name": "Expense 2", "value": 9000 },
+        { "name": "Expense 3", "value": 12000 },
+        { "name": "Expense 4", "value": 11000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 60000 },
+        { "name": "Product", "value": 28000 },
+        { "name": "Training", "value": 46000 }
+      ]
+    },
+    {
+      "month": "October",
+      "income": 120000,
+      "expense": 41000,
+      "profit": 24000,
+      "growth": 14.4,
+      "expenses": [
+        { "name": "Expense 1", "value": 10000 },
+        { "name": "Expense 2", "value": 7000 },
+        { "name": "Expense 3", "value": 14000 },
+        { "name": "Expense 4", "value": 10000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 50000 },
+        { "name": "Product", "value": 30000 },
+        { "name": "Training", "value": 40000 }
+      ]
+    },
+    {
+      "month": "November",
+      "income": 135000,
+      "expense": 48000,
+      "profit": 26000,
+      "growth": 18.3,
+      "expenses": [
+        { "name": "Expense 1", "value": 11000 },
+        { "name": "Expense 2", "value": 10000 },
+        { "name": "Expense 3", "value": 15000 },
+        { "name": "Expense 4", "value": 12000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 60000 },
+        { "name": "Product", "value": 30000 },
+        { "name": "Training", "value": 45000 }
+      ]
+    },
+    {
+      "month": "December",
+      "income": 142000,
+      "expense": 51000,
+      "profit": 28000,
+      "growth": 20.7,
+      "expenses": [
+        { "name": "Expense 1", "value": 12000 },
+        { "name": "Expense 2", "value": 11000 },
+        { "name": "Expense 3", "value": 16000 },
+        { "name": "Expense 4", "value": 12000 }
+      ],
+      "streams": [
+        { "name": "Projects", "value": 70000 },
+        { "name": "Product", "value": 35000 },
+        { "name": "Training", "value": 47000 }
+      ]
     }
   ]
 }

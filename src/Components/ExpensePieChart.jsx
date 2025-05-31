@@ -1,3 +1,4 @@
+// ExpensePieChart.jsx
 import React from 'react';
 import {
   PieChart,
@@ -10,11 +11,14 @@ import {
 const COLORS = ['#A155B9', '#FFA5CB', '#7987FF', '#FFB4B4'];
 
 const ExpensePieChart = ({
-  expenses,
-  title = "Expenses",
-  viewOptions = ["Quarterly", "Monthly"],
-  defaultOption = "Quarterly"
+  expenses = [],
+  total = 0,
+  view,
+  setView,
+  title = "Expenses"
 }) => {
+  const renderLabel = ({ percent }) => `${(percent * 100).toFixed(0)}%`;
+
   if (!expenses || expenses.length === 0) {
     return (
       <div className="w-full border border-border p-4 text-center text-gray-500">
@@ -22,9 +26,6 @@ const ExpensePieChart = ({
       </div>
     );
   }
-
-  const total = expenses.reduce((acc, item) => acc + item.value, 0);
-  const renderLabel = ({ percent }) => `${(percent * 100).toFixed(0)}%`;
 
   return (
     <div className="w-full border border-border p-4 rounded-lg bg-white">
@@ -34,11 +35,11 @@ const ExpensePieChart = ({
         <div className="relative w-fit">
           <select
             className="border border-primary text-primary text-sm font-medium rounded-md px-4 py-2 pr-10 focus:outline-none focus:ring-1 focus:ring-blue-400 appearance-none bg-white"
-            defaultValue={defaultOption}
+            value={view}
+            onChange={(e) => setView(e.target.value)}
           >
-            {viewOptions.map((option, i) => (
-              <option value={option} key={i}>{option}</option>
-            ))}
+            <option value="Monthly">Monthly</option>
+            <option value="Quarterly">Quarterly</option>
           </select>
           <div className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 text-primary">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">

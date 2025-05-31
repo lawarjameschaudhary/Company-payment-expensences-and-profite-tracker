@@ -1,4 +1,6 @@
+// Report.jsx
 import React, { useEffect, useState } from 'react';
+import { DollarSign, Package, BarChart2 } from 'lucide-react';
 import ExpensePieChart from '../Components/ExpensePieChart';
 
 const formatCurrency = (num) => {
@@ -10,14 +12,16 @@ const formatCurrency = (num) => {
 };
 
 const InfoCard = ({ title, value, subtitle, icon }) => (
-  <div className="flex justify-between items-center border border-border p-4 rounded-sm hover:shadow transition">
+  <div className="flex justify-between items-center border border-border p-6 rounded-md hover:shadow transition">
     <div>
-      <p className="text-sm text-gray-600">{title}</p>
-      <p className="text-xl font-semibold">{value}</p>
-      {subtitle && <p className="text-xs text-gray-500 mt-1">{subtitle}</p>}
+      <p className="text-base text-gray-600">{title}</p>
+      <p className="text-2xl font-semibold">{value}</p>
+      {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
     </div>
-    <div className="w-14 h-14 rounded-full bg-[#2A7CAA] flex items-center justify-center">
-      {icon}
+    <div className="w-16 h-16 rounded-full bg-[#2A7CAA] flex items-center justify-center">
+      <span className="text-white">
+        {icon}
+      </span>
     </div>
   </div>
 );
@@ -25,79 +29,87 @@ const InfoCard = ({ title, value, subtitle, icon }) => (
 const Report = () => {
   const [reports, setReports] = useState([]);
   const [selectedMonth, setSelectedMonth] = useState(null);
+  const [view, setView] = useState("Monthly");
 
   useEffect(() => {
     fetch('http://localhost:3000/reports')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
-          setReports(data);
-          setSelectedMonth(data[data.length - 1].month);
-        } else {
-          console.error('Invalid report data:', data);
+          const sorted = [...data].sort((a, b) => new Date(a.month) - new Date(b.month));
+          setReports(sorted);
+          setSelectedMonth(sorted[sorted.length - 1].month);
         }
       })
-      .catch((err) => console.error('Failed to fetch data:', err));
+      .catch((err) => console.error('Fetch error:', err));
   }, []);
 
-  const reportData = reports.find((r) => r.month === selectedMonth);
+  // Compute data for view
+  let dataForView;
+  if (view === "Monthly") {
+    const report = reports.find(r => r.month === selectedMonth);
+    dataForView = report || {};
+  } else {
+    const index = reports.findIndex(r => r.month === selectedMonth);
+    const quarterReports = reports.slice(Math.max(0, index - 3), index + 1);
 
-  if (!reportData) {
-    return <div className="p-4 text-gray-500">Loading report data or none available...</div>;
+    const income = quarterReports.reduce((sum, r) => sum + (r.income || 0), 0);
+    const expense = quarterReports.reduce((sum, r) => sum + (r.expense || 0), 0);
+    const profit = quarterReports.reduce((sum, r) => sum + (r.profit || 0), 0);
+
+    const combinedExpenses = {};
+    quarterReports.forEach(r => {
+      r.expenses?.forEach(({ name, value }) => {
+        combinedExpenses[name] = (combinedExpenses[name] || 0) + value;
+      });
+    });
+    const expenses = Object.entries(combinedExpenses).map(([name, value]) => ({ name, value }));
+
+    dataForView = { income, expense, profit, expenses, growth: null };
   }
 
-  const { income, expense, profit, growth, expenses } = reportData;
+  if (!dataForView) {
+    return <div className="p-6 text-lg text-gray-500">Loading report data...</div>;
+  }
+
+  const { income = 0, expense = 0, profit = 0, expenses = [], growth } = dataForView;
+  const totalExpense = expenses.reduce((sum, e) => sum + e.value, 0);
 
   return (
-    <div className="sm:p-6 w-full">
-      {/* Header */}
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl sm:text-2xl font-semibold">Dashboard</h2>
-        <select 
-          className="border px-2 rounded text-sm"
-          value={selectedMonth}
-          onChange={(e) => setSelectedMonth(e.target.value)}
-        >
-          {reports.map((report) => (
-            <option key={report.month} value={report.month}>
-              {report.month}
-            </option>
-          ))}
-        </select>
+    <div className="sm:p-8 w-full">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl sm:text-3xl font-semibold">Dashboard</h2>
       </div>
 
-      {/* Report Section */}
-      <div className="bg-white border border-border rounded-lg p-4 sm:p-6 flex flex-col lg:flex-row justify-between items-center gap-6 min-h-[70vh] shadow-sm">
+      <div className="bg-white border border-border rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row justify-between items-center gap-8 min-h-[70vh] shadow-md">
         {/* Info Cards */}
-        <div className="flex flex-col gap-6 lg:gap-9 w-full lg:w-1/2">
+        <div className="flex flex-col gap-8 w-full lg:w-[55%]">
           <InfoCard
             title="Total Income"
             value={formatCurrency(income)}
-            subtitle={`+${growth}% than last month`}
-            icon={<span className="text-white text-2xl">$</span>}
+            subtitle={view === "Monthly" && growth != null ? `${growth}% than last month` : null}
+            icon={<DollarSign size={32} />}
           />
           <InfoCard
             title="Total Expenses"
             value={formatCurrency(expense)}
-            icon={
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="white">
-                <path d="M21 16.5V7.5c0-.56-.31-1.07-.8-1.34l-7.5-4.33a1.5 1.5 0 0 0-1.4 0l-7.5 4.33c-.49.28-.8.79-.8 1.34v9c0 .56.31 1.07.8 1.34l7.5 4.33c.21.12.45.18.7.18s.49-.06.7-.18l7.5-4.33c.49-.28.8-.79.8-1.34ZM12 3.15 19.5 7.5 12 11.85 4.5 7.5 12 3.15Zm-7.5 6.06 6.5 3.75v7.48l-6.5-3.75V9.21Zm8.5 11.23v-7.48l6.5-3.75v7.48l-6.5 3.75Z" />
-              </svg>
-            }
+            icon={<Package size={32} />}
           />
           <InfoCard
             title="Net Profit"
             value={formatCurrency(profit)}
-            icon={
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="white">
-                <path d="M21 16.5V7.5c0-.56-.31-1.07-.8-1.34l-7.5-4.33a1.5 1.5 0 0 0-1.4 0l-7.5 4.33c-.49.28-.8.79-.8 1.34v9c0 .56.31 1.07.8 1.34l7.5 4.33c.21.12.45.18.7.18s.49-.06.7-.18l7.5-4.33c.49-.28.8-.79.8-1.34ZM12 3.15 19.5 7.5 12 11.85 4.5 7.5 12 3.15Zm-7.5 6.06 6.5 3.75v7.48l-6.5-3.75V9.21Zm8.5 11.23v-7.48l6.5-3.75v7.48l-6.5 3.75Z" />
-              </svg>
-            }
+            icon={<BarChart2 size={32} />}
           />
         </div>
 
-        {/* Chart */}
-        <ExpensePieChart expenses={expenses} />
+        {/* Pie Chart */}
+        <ExpensePieChart
+          expenses={expenses}
+          total={totalExpense}
+          view={view}
+          setView={setView}
+          title="Expenses"
+        />
       </div>
     </div>
   );

@@ -26,9 +26,9 @@ const SideBar = ({ isOpen, onClose }) => {
 
       {/* Navigation Items */}
       <nav className="flex flex-col justify-between h-full">
-        <div className="flex flex-col gap-10 text-md">
+        <div className="flex flex-col gap-10 text-lg">
           {/* Logo */}
-          <div className="text-primary font-semibold text-2xl">
+          <div className="text-primary font-semibold text-3xl">
             <NavLink to="/" onClick={onClose}>Lumino Technology</NavLink>
           </div>
 
@@ -66,14 +66,14 @@ const NavItem = ({ to, icon, label, onClick }) => {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `flex items-center gap-3 text-gray-800 px-3 py-2 rounded transition ${
+        `flex items-center gap-3 text-gray-800 px-3 py-2 rounded transition text-base ${
           isActive ? 'bg-hovering text-white' : 'hover:bg-hovering hover:text-white'
         }`
       }
       onClick={onClick}
     >
       {icon}
-      <span className="text-sm">{label}</span>
+      <span>{label}</span>
     </NavLink>
   );
 };
