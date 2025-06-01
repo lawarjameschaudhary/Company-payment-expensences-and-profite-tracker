@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ExpensePieChart from '../Components/ExpensePieChart';
 import IncomeExpenseLineChart from '../Components/IncomeExpenseLineChart';
-import IncomeVsExpenses from './IncomeVsExpenses';
+import IncomeVsExpenses from '../Components/IncomeVsExpenses';
 import MonthlyBreakdown from '../Components/MonthlyBreakdown';
 import IncomeByStream from '../Components/IncomeByStream';
 
@@ -36,7 +36,7 @@ const Dashboard = () => {
   const tabs = ['Overview', 'Income vs Expense', 'Monthly Breakdown', 'Stream Comparison'];
 
   return (
-    <div className="p-6 sm:p-8 lg:p-12 min-h-[80vh] flex flex-col text-base sm:text-lg">
+    <div className="p-8 sm:p-8 lg:p-12 min-h-[80vh] flex flex-col text-base sm:text-lg">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-6">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Your Report</h1>

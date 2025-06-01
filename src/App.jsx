@@ -5,7 +5,7 @@ import SideBar from './Layouts/SideBar';
 import Footer from './Layouts/Footer';
 import { Menu } from 'lucide-react';
 import Dashboard from './Pages/Dashboard';
-import ReportSection from './Pages/ReportSection';
+import ExpensesPage from './Pages/ExpensePage';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -29,7 +29,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path='/dashboard' element={<Dashboard />} />
-            <Route path='/reportsection' element={<ReportSection />} /> 
+            <Route path='/expenses' element={<ExpensesPage />} />
           </Routes>
         </main>
 

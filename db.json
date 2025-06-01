@@ -2,14 +2,15 @@
   "reports": [
     {
       "month": "January",
+      "date": "2082/01/28",
       "income": 105000,
       "expense": 45000,
       "profit": 18000,
       "growth": 12.5,
       "expenses": [
-        { "name": "Expense 1", "value": 10000 },
-        { "name": "Expense 2", "value": 5000 },
-        { "name": "Expense 3", "value": 20000 },
+        { "name": "Marketing", "value": 10000 },
+        { "name": "Rent", "value": 5000 },
+        { "name": "Utilities", "value": 20000 },
         { "name": "Expense 4", "value": 10000 }
       ],
       "streams": [
@@ -20,15 +21,16 @@
     },
     {
       "month": "February",
+      "date": "2082/02/28",
       "income": 98000,
       "expense": 42000,
       "profit": 16000,
       "growth": 10.8,
       "expenses": [
-        { "name": "Expense 1", "value": 12000 },
-        { "name": "Expense 2", "value": 6000 },
-        { "name": "Expense 3", "value": 18000 },
-        { "name": "Expense 4", "value": 6000 }
+        { "name": "Rent", "value": 12000 },
+        { "name": "Rent", "value": 6000 },
+        { "name": "Utilities", "value": 18000 },
+        { "name": "Utilities", "value": 6000 }
       ],
       "streams": [
         { "name": "Projects", "value": 52000 },
@@ -38,14 +40,15 @@
     },
     {
       "month": "March",
+      "date": "2082/03/28",
       "income": 148900,
       "expense": 44800,
       "profit": 25400,
       "growth": 22.1,
       "expenses": [
-        { "name": "Expense 1", "value": 12000 },
-        { "name": "Expense 2", "value": 3000 },
-        { "name": "Expense 3", "value": 9000 },
+        { "name": "Marketing", "value": 12000 },
+        { "name": "Marketing", "value": 3000 },
+        { "name": "Rent", "value": 9000 },
         { "name": "Expense 4", "value": 2000 }
       ],
       "streams": [
@@ -56,14 +59,15 @@
     },
     {
       "month": "April",
+      "date": "2082/04/28",
       "income": 20400,
       "expense": 56100,
       "profit": 2100,
       "growth": 27.5,
       "expenses": [
-        { "name": "Expense 1", "value": 11000 },
-        { "name": "Expense 2", "value": 4000 },
-        { "name": "Expense 3", "value": 9500 },
+        { "name": "Utilities", "value": 11000 },
+        { "name": "Rent", "value": 4000 },
+        { "name": "Marketing", "value": 9500 },
         { "name": "Expense 4", "value": 1500 }
       ],
       "streams": [
@@ -74,14 +78,15 @@
     },
     {
       "month": "May",
+      "date": "2082/05/28",
       "income": 113123,
       "expense": 3223,
       "profit": 31230,
       "growth": 38.3,
       "expenses": [
-        { "name": "Expense 1", "value": 15000 },
-        { "name": "Expense 2", "value": 7500 },
-        { "name": "Expense 3", "value": 19000 },
+        { "name": "Marketing", "value": 15000 },
+        { "name": "Marketing", "value": 7500 },
+        { "name": "Utilities", "value": 19000 },
         { "name": "Expense 4", "value": 8500 }
       ],
       "streams": [
@@ -92,14 +97,15 @@
     },
     {
       "month": "June",
+      "date": "2082/06/28",
       "income": 129000,
       "expense": 39500,
       "profit": 28000,
       "growth": 17.2,
       "expenses": [
-        { "name": "Expense 1", "value": 13000 },
-        { "name": "Expense 2", "value": 8000 },
-        { "name": "Expense 3", "value": 14000 },
+        { "name": "Utilities", "value": 13000 },
+        { "name": "Utilities", "value": 8000 },
+        { "name": "Marketing", "value": 14000 },
         { "name": "Expense 4", "value": 4500 }
       ],
       "streams": [
@@ -110,14 +116,15 @@
     },
     {
       "month": "July",
+      "date": "2082/07/28",
       "income": 102000,
       "expense": 37000,
       "profit": 19000,
       "growth": 13.5,
       "expenses": [
-        { "name": "Expense 1", "value": 9000 },
-        { "name": "Expense 2", "value": 6000 },
-        { "name": "Expense 3", "value": 13000 },
+        { "name": "Marketing", "value": 9000 },
+        { "name": "Utilities", "value": 6000 },
+        { "name": "Rent", "value": 13000 },
         { "name": "Expense 4", "value": 9000 }
       ],
       "streams": [
@@ -128,14 +135,15 @@
     },
     {
       "month": "August",
+      "date": "2082/08/28",
       "income": 125000,
       "expense": 52000,
       "profit": 22000,
       "growth": 19.6,
       "expenses": [
-        { "name": "Expense 1", "value": 14000 },
-        { "name": "Expense 2", "value": 8000 },
-        { "name": "Expense 3", "value": 18000 },
+        { "name": "Rent", "value": 14000 },
+        { "name": "Marketing", "value": 8000 },
+        { "name": "Rent", "value": 18000 },
         { "name": "Expense 4", "value": 12000 }
       ],
       "streams": [
@@ -146,14 +154,15 @@
     },
     {
       "month": "September",
+      "date": "2082/09/28",
       "income": 134000,
       "expense": 47000,
       "profit": 27000,
       "growth": 21.2,
       "expenses": [
-        { "name": "Expense 1", "value": 15000 },
-        { "name": "Expense 2", "value": 9000 },
-        { "name": "Expense 3", "value": 12000 },
+        { "name": "Rent", "value": 15000 },
+        { "name": "Utilities", "value": 9000 },
+        { "name": "Marketing", "value": 12000 },
         { "name": "Expense 4", "value": 11000 }
       ],
       "streams": [
@@ -164,14 +173,15 @@
     },
     {
       "month": "October",
+      "date": "2082/10/28",
       "income": 120000,
       "expense": 41000,
       "profit": 24000,
       "growth": 14.4,
       "expenses": [
-        { "name": "Expense 1", "value": 10000 },
-        { "name": "Expense 2", "value": 7000 },
-        { "name": "Expense 3", "value": 14000 },
+        { "name": "Marketing", "value": 10000 },
+        { "name": "Rent", "value": 7000 },
+        { "name": "Utilities", "value": 14000 },
         { "name": "Expense 4", "value": 10000 }
       ],
       "streams": [
@@ -182,14 +192,15 @@
     },
     {
       "month": "November",
+      "date": "2082/11/28",
       "income": 135000,
       "expense": 48000,
       "profit": 26000,
       "growth": 18.3,
       "expenses": [
-        { "name": "Expense 1", "value": 11000 },
-        { "name": "Expense 2", "value": 10000 },
-        { "name": "Expense 3", "value": 15000 },
+        { "name": "Utilities", "value": 11000 },
+        { "name": "Utilities", "value": 10000 },
+        { "name": "Rent", "value": 15000 },
         { "name": "Expense 4", "value": 12000 }
       ],
       "streams": [
@@ -200,14 +211,15 @@
     },
     {
       "month": "December",
+      "date": "2082/12/28",
       "income": 142000,
       "expense": 51000,
       "profit": 28000,
       "growth": 20.7,
       "expenses": [
-        { "name": "Expense 1", "value": 12000 },
-        { "name": "Expense 2", "value": 11000 },
-        { "name": "Expense 3", "value": 16000 },
+        { "name": "Rent", "value": 12000 },
+        { "name": "Marketing", "value": 11000 },
+        { "name": "Marketing", "value": 16000 },
         { "name": "Expense 4", "value": 12000 }
       ],
       "streams": [
