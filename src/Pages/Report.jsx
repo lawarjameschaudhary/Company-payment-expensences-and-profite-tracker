@@ -88,17 +88,17 @@ const Report = () => {
             title="Total Income"
             value={formatCurrency(income)}
             subtitle={view === "Monthly" && growth != null ? `${growth}% than last month` : null}
-            icon={<DollarSign size={32} />}
+            icon={<DollarSign size={40} />}
           />
           <InfoCard
             title="Total Expenses"
             value={formatCurrency(expense)}
-            icon={<Package size={32} />}
+            icon={<Package size={40} />}
           />
           <InfoCard
             title="Net Profit"
             value={formatCurrency(profit)}
-            icon={<BarChart2 size={32} />}
+            icon={<BarChart2 size={40} />}
           />
         </div>
 

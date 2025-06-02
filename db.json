@@ -27,7 +27,7 @@
       "profit": 16000,
       "growth": 10.8,
       "expenses": [
-        { "name": "Rent", "value": 12000 },
+        { "name": "Rent", "value": 12000 }, 
         { "name": "Rent", "value": 6000 },
         { "name": "Utilities", "value": 18000 },
         { "name": "Utilities", "value": 6000 }

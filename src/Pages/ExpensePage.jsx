@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import ExpenseTable from '../Components/ExpenseTable';
+import AddExpenseModal from '../Components/AddExpenseModal'; // ✅ Import modal
 
 const ExpensesPage = () => {
   const [activeTab, setActiveTab] = useState('All Expenses');
   const [search, setSearch] = useState('');
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false); // ✅ Modal control
 
   useEffect(() => {
     const fetchExpenses = async () => {
@@ -43,11 +45,19 @@ const ExpensesPage = () => {
     return matchesSearch && matchesTab;
   });
 
+  // ✅ Handle new expense addition
+  const handleAddExpense = (newExpense) => {
+    setExpenses((prev) => [...prev, newExpense]);
+  };
+
   return (
     <div className="p-6 sm:p-8 lg:p-12 min-h-[80vh] flex flex-col text-base sm:text-lg">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold">Expenses</h1>
-        <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-700">
+        <button
+          className="bg-primary text-white px-4 py-2 rounded-md hover:bg-cyan-900"
+          onClick={() => setIsModalOpen(true)} // ✅ Open modal
+        >
           Add Expenses
         </button>
       </div>
@@ -87,6 +97,13 @@ const ExpensesPage = () => {
       ) : (
         <ExpenseTable expenses={filteredExpenses} />
       )}
+
+      {/* ✅ AddExpenseModal rendered at bottom */}
+      <AddExpenseModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onAdd={handleAddExpense}
+      />
     </div>
   );
 };
