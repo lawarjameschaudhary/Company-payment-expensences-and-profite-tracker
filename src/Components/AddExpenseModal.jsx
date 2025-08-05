@@ -1,4 +1,3 @@
-// src/Components/AddExpenseModal.jsx
 import React, { useState } from 'react';
 
 const AddExpenseModal = ({ isOpen, onClose, onAdd }) => {
@@ -21,18 +20,15 @@ const AddExpenseModal = ({ isOpen, onClose, onAdd }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validate required fields
     if (!formData.title || !formData.amount || !formData.date) {
       alert('Please fill in Title, Amount, and Date.');
       return;
     }
 
     try {
-      // Step 1: Fetch reports
       const reportsRes = await fetch('http://localhost:3000/reports');
       const reports = await reportsRes.json();
 
-      // Step 2: Match report by month and year
       const formDate = new Date(formData.date);
       const formMonth = formDate.getMonth(); // 0-11
       const formYear = formDate.getFullYear();
@@ -50,7 +46,6 @@ const AddExpenseModal = ({ isOpen, onClose, onAdd }) => {
         return;
       }
 
-      // Step 3: Add expense to matched report
       const updatedExpenses = [
         ...reportToUpdate.expenses,
         {
@@ -69,7 +64,6 @@ const AddExpenseModal = ({ isOpen, onClose, onAdd }) => {
 
       const updatedReport = await patchRes.json();
 
-      // Step 4: Notify parent and reset
       onAdd({
         ...formData,
         amount: parseFloat(formData.amount),

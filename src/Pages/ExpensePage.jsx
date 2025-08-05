@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import ExpenseTable from '../Components/ExpenseTable';
-import AddExpenseModal from '../Components/AddExpenseModal'; // ✅ Import modal
+import AddExpenseModal from '../Components/AddExpenseModal';
 
 const ExpensesPage = () => {
   const [activeTab, setActiveTab] = useState('All Expenses');
   const [search, setSearch] = useState('');
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false); // ✅ Modal control
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchExpenses = async () => {
@@ -45,7 +45,6 @@ const ExpensesPage = () => {
     return matchesSearch && matchesTab;
   });
 
-  // ✅ Handle new expense addition
   const handleAddExpense = (newExpense) => {
     setExpenses((prev) => [...prev, newExpense]);
   };
@@ -98,7 +97,7 @@ const ExpensesPage = () => {
         <ExpenseTable expenses={filteredExpenses} />
       )}
 
-      {/* ✅ AddExpenseModal rendered at bottom */}
+      {/* AddExpenseModal rendered at bottom */}
       <AddExpenseModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
